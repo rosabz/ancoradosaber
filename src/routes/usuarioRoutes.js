@@ -141,6 +141,6 @@ router.put("/:id", autenticarToken, (req, res) => controller.atualizar(req, res)
  *       404:
  *         description: Usuário não encontrado
  */
-router.put("/:id", autenticarToken, (req, res) => controller.atualizar(req, res));
+router.delete("/:id", autenticarToken, (req, res) => controller.excluir(req, res));
 
 module.exports = router;

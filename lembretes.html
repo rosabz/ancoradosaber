@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Âncora do Saber - Lembretes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-image: url("img/fundo.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        main {
+            background-color: rgba(255, 255, 255, 0.85);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+<script>
+    const token = localStorage.getItem("token");
+    if (!token) window.location.replace("login.html");
+</script>
+
+<nav class="navbar navbar-dark bg-primary px-3">
+    <a class="navbar-brand" href="index.html">Âncora do Saber</a>
+    <a href="login.html" class="btn btn-light btn-sm">Sair</a>
+</nav>
+
+<div class="row g-0">
+
+    <aside class="col-3 col-md-2 bg-primary min-vh-100 p-3">
+        <h5 class="text-white">Menu</h5>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="tarefa.html">Tarefas</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="disciplina.html">Disciplinas</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="metas.html">Metas</a></li>
+            <li class="nav-item"><a class="nav-link text-white active" href="lembretes.html">Lembretes</a></li>
+        </ul>
+    </aside>
+
+    <main class="col-9 col-md-10 p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Meus Lembretes</h2>
+
+            <button class="btn btn-primary" onclick="abrirNovoLembrete()">
+                + Novo Lembrete
+            </button>
+        </div>
+
+        <div id="listaLembretes">
+            <p class="text-muted">Carregando lembretes...</p>
+        </div>
+
+        <div id="proximosLembretes" hidden></div>
+
+    </main>
+</div>
+
+<!-- MODAL DE LEMBRETE -->
+<div class="modal fade" id="modalLembrete" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalLembrete">
+                    Novo Lembrete
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formLembrete">
+
+                    <div class="mb-3">
+                        <label for="descricaoLembrete" class="form-label">
+                            Descrição
+                        </label>
+                        <input type="text" class="form-control"
+                            id="descricaoLembrete" required minlength="3">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="dataHoraLembrete" class="form-label">
+                            Data e horário
+                        </label>
+                        <input type="datetime-local" class="form-control"
+                            id="dataHoraLembrete" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        id="botaoSalvarLembrete">
+                        Salvar lembrete
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

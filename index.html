@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <script>
       const token = localStorage.getItem("token");
@@ -12,142 +13,255 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Âncora do saber</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-image: url("img/fundo.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+    </style>
 </head>
 
 
-    <body style="background-image: url(img/fundo.png); background-size: cover; background-position: center;"></body>
+    <body style="background-image: url(img/fundo.png); background-size: cover; background-position: center;">
 
-    <nav class="navbar navbar-expand-lg bg-white shadow px-4 ">
-        <div class="d-flex align-items-center ">
-            <img src="img/img1.png" width="200" class="me-2">
-            <h4 class="text-primary m-0">Âncora do Saber</h4>
-        </div>
+    <nav class="navbar navbar-expand-lg bg-white shadow px-4">
+    <div class="d-flex align-items-center">
+        <img src="img/img1.png" width="200" class="me-2">
+        <h4 class="text-primary m-0">Âncora do Saber</h4>
+    </div>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="ms-auto d-flex align-items-center gap-3" id="navbarNav">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" href="#">Página inicial</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Tarefas</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="login.html">Saír</a>
-        </li>
-      </ul>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link active" href="index.html">Página inicial</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="tarefa.html">Tarefas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="login.html">Sair</a>
+            </li>
+        </ul>
     </div>
-
-  </div>
 </nav>
+<!-- BARRA LATERAL -->
+<div class="row g-0">
+    <aside class="col-3 col-md-2 bg-primary min-vh-100">
+        <ul class="nav flex-column p-2">
+            <li class="nav-item">
+                <a class="nav-link active text-white" href="index.html">
+                    Hoje
+                </a>
+            </li>
 
-<!--bara lateral-->
-<div class="row">
-    <ul class="nav flex-column bg-primary col-2 min-vh-100 ">
-  <li class="nav-item">
-    <a class="nav-link active text-white" aria-current="page " href="#">Hoje</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link text-white" href="#">Tarefas</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link text-white" href="#">Matérias</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link text-white" href="#">Metas</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link text-white" href="#">Conquistas</a>
-  </li>
-</ul>
-<div class="col">
-<!--Bloco porcentagem semanal hora-->
-<div class="row">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="tarefa.html">
+                    Tarefas
+                </a>
+            </li>
 
-  <div class="col">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="disciplina.html">
+                    Disciplinas
+                </a>
+            </li>
 
-    <div class="card h-60 m-2 mt-5" style="width: 20rem;">
-  <div class="card-body">
-    <h5 class="card-title " style="color:#3a4b6b;">Meta da semana</h5>
-    <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-  <div class="progress-bar" style="width: 25%">25%</div>
-</div>
-  </div>
-</div>
-  </div>
-  
-<!--progreso total-->
- <div class="col">
-    <div class="card h-60 m-2 mt-5" style="width: 15rem;">
-  <div class="card-body ">
-    <h5 class="card-title" style="color:#3a4b6b;">Progresso</h5>
-  <div class="rounded-circle d-flex justify-content-center align-items-center"
-style="width:120px; height:120px;
-background: conic-gradient(#0d6efd 70%, #e9ecef 0);">
-  
-  <div class="rounded-circle bg-white d-flex justify-content-center align-items-center" style="width:80px; height:80px;">
-  70%
-  </div>
-</div>
-  </div>
-    </div>
- </div>
-<!--proximos lembretes-->
- <div class="col">
-    <div class="card h-60 m-2 mt-5" style="width: 20rem;">
-  <div class="card-body">
-    <h5 class="card-title" style="color:#3a4b6b;">Próximos Lembretes</h5>
-        <div class="bg-light d-flex align-items-center" style="color:#031f50;">
-            <img src="img/sino.png" width="30" class="me-2">
-            <div>
-                <h6>Trabalho de Química</h6>
-                <p>Hoje - 14:00</p>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="metas.html">
+                    Metas
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-white" href="lembretes.html">
+                    Lembretes
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="col-9 col-md-10">
+
+<!-- PRIMEIRA LINHA: PROGRESSO, PRÓXIMOS LEMBRETES E CRONOGRAMA -->
+<div class="row g-3 mt-4 align-items-stretch">
+
+    
+<!-- PROGRESSO GERAL -->
+<div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 m-2">
+        <div class="card-body">
+            <h5 class="card-title" style="color:#3a4b6b;">
+                Progresso
+            </h5>
+
+            <div id="circuloProgresso"
+                class="rounded-circle d-flex justify-content-center align-items-center"
+                style="width:120px; height:120px;
+                background: conic-gradient(#0d6efd 0%, #e9ecef 0);">
+
+                <div class="rounded-circle bg-white d-flex justify-content-center align-items-center"
+                    style="width:80px; height:80px;">
+                    <span id="percentualProgresso">0%</span>
+                </div>
             </div>
+
+            <p class="text-muted mt-2 mb-0" id="textoProgresso">
+                Média das suas metas
+            </p>
         </div>
-<br>
-        <div class="bg-light d-flex align-items-center" style="color:#031f50;">
-            <img src="img/sino.png" width="30" class="me-2">
-            <div>
-                <h6>Prova de Biologia</h6>
-                <p>Amanhã - 08:00</p>
-            </div>
-        </div>
-  </div>
-</div>
- </div>
-</div>
-<!--cronograma da semana-->
-
-<div class="card" style="width: 22rem;">
-    <div class="card-body">
-        <h5 class="card-title" style="color:#3a4b6b;">
-            Cronograma da Semana
-        </h5>
-
-        <button type="button" id="botaoNovaTarefa"
-            class="btn btn-primary mb-3"
-            data-bs-toggle="modal" data-bs-target="#modalTarefa">
-            + Nova Tarefa
-        </button>
-
-        <table class="table">
-            <tbody id="listaTarefas">
-                <tr>
-                    <td class="text-muted">
-                        Carregando tarefas...
-                    </td>
-                </tr>
-            </tbody>
-        </table>
     </div>
 </div>
+
+
+    <!-- PRÓXIMOS LEMBRETES -->
+    <div class="col-12 col-md-6 col-xl-4">
+        <div class="card h-100 m-2">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#3a4b6b;">Próximos Lembretes</h5>
+
+                <div id="proximosLembretes">
+                    <p class="text-muted">Carregando lembretes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CRONOGRAMA -->
+    <div class="col-12 col-xl-4">
+        <div class="card h-100 m-2">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#3a4b6b;">
+                    Cronograma da Semana
+                </h5>
+
+                <button type="button" id="botaoNovaTarefa"
+                    class="btn btn-primary mb-3"
+                    data-bs-toggle="modal" data-bs-target="#modalTarefa">
+                    + Nova Tarefa
+                </button>
+
+                <table class="table">
+                    <tbody id="listaTarefas">
+                        <tr>
+                            <td class="text-muted">Carregando tarefas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<!-- SEGUNDA LINHA: METAS E LEMBRETES -->
+<div class="row g-3 mt-3 mb-4">
+
+    <!-- GERENCIAMENTO DE METAS -->
+    <div class="col-12 col-md-6">
+        <section id="metas" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#3a4b6b;">Minhas Metas</h5>
+
+                <button type="button" class="btn btn-primary mb-3"
+                    onclick="abrirNovaMeta()">
+                    + Nova Meta
+                </button>
+
+                <div id="listaMetas">
+                    <p class="text-muted">Carregando metas...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GERENCIAMENTO DE LEMBRETES -->
+    <div class="col-12 col-md-6">
+        <section id="lembretes" class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#3a4b6b;">Meus Lembretes</h5>
+
+                <button type="button" class="btn btn-primary mb-3"
+                    onclick="abrirNovoLembrete()">
+                    + Novo Lembrete
+                </button>
+
+                <div id="listaLembretes">
+                    <p class="text-muted">Carregando lembretes...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
 </div>
+
+
+<!-- GERENCIAMENTO DE MATÉRIAS -->
+<div class="row mt-3 mb-4">
+    <div class="col-12">
+        <section id="materias" class="card">
+            <div class="card-body">
+                <h5 class="card-title" style="color:#3a4b6b;">
+                    Minhas Matérias
+                </h5>
+
+                <button type="button" class="btn btn-primary mb-3"
+                    onclick="abrirNovaDisciplina()">
+                    + Nova Matéria
+                </button>
+
+                <div id="listaDisciplinas">
+                    <p class="text-muted">Carregando matérias...</p>
+                </div>
+            </div>
+        </section>
+    </div>
 </div>
+    </main>
 </div>
+<!-- MODAL DE MATÉRIA -->
+<div class="modal fade" id="modalDisciplina" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalDisciplina">
+                    Nova Matéria
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formDisciplina">
+                    <div class="mb-3">
+                        <label for="nomeDisciplina" class="form-label">
+                            Nome da matéria
+                        </label>
+                        <input type="text" class="form-control"
+                            id="nomeDisciplina" required minlength="2">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        id="botaoSalvarDisciplina">
+                        Salvar matéria
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 
 
 <div class="modal fade" id="modalTarefa" tabindex="-1" aria-hidden="true">
@@ -214,6 +328,89 @@ background: conic-gradient(#0d6efd 70%, #e9ecef 0);">
                       Salvar tarefa
                     </button>
 
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE META -->
+<div class="modal fade" id="modalMeta" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalMeta">Nova Meta</h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formMeta">
+                    <div class="mb-3">
+                        <label for="descricaoMeta" class="form-label">
+                            Descrição da meta
+                        </label>
+                        <input type="text" class="form-control"
+                            id="descricaoMeta" required minlength="3">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="percentualMeta" class="form-label">
+                            Progresso (%)
+                        </label>
+                        <input type="number" class="form-control"
+                            id="percentualMeta" min="0" max="100"
+                            value="0" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        id="botaoSalvarMeta">
+                        Salvar meta
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE LEMBRETE -->
+<div class="modal fade" id="modalLembrete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalLembrete">
+                    Novo Lembrete
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formLembrete">
+                    <div class="mb-3">
+                        <label for="descricaoLembrete" class="form-label">
+                            Descrição
+                        </label>
+                        <input type="text" class="form-control"
+                            id="descricaoLembrete" required minlength="3">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="dataHoraLembrete" class="form-label">
+                            Data e horário
+                        </label>
+                        <input type="datetime-local" class="form-control"
+                            id="dataHoraLembrete" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        id="botaoSalvarLembrete">
+                        Salvar lembrete
+                    </button>
                 </form>
             </div>
 

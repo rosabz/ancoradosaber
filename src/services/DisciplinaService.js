@@ -33,8 +33,16 @@ class DisciplinaService {
     });
   }
 
-  async listarTodos() {
-    return await this.repository.listarTodos();
+  async listarTodos(usuarioId) {
+    if (!usuarioId) {
+        throw new Error("Usuário não identificado.");
+    }
+
+    const disciplinas = await this.repository.listarTodos();
+
+    return disciplinas.filter(
+        (disciplina) => disciplina.usuarioId == usuarioId
+    );
   }
 
   async buscarPorId(id) {

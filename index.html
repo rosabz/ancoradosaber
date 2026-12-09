@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    <script>
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        window.location.replace("login.html");
+      }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Âncora do saber</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+
 
     <body style="background-image: url(img/fundo.png); background-size: cover; background-position: center;"></body>
 
@@ -113,47 +120,108 @@ background: conic-gradient(#0d6efd 70%, #e9ecef 0);">
  </div>
 </div>
 <!--cronograma da semana-->
-<div class="row mt-3">
 
-   <div class="col">
+<div class="card" style="width: 22rem;">
+    <div class="card-body">
+        <h5 class="card-title" style="color:#3a4b6b;">
+            Cronograma da Semana
+        </h5>
 
-<div class="card " style="width: 22rem;">
-  <div class="card-body">
-    <h5 class="card-title" style="color:#3a4b6b;">Cronograma da Semana</h5>
-    <table class="table" style="border-spacing: 0 10px;">
-        <th>
-            <tr>
-                <td><button type="button" class="btn btn-primary">+ Nova Tarefa</button></td>
-            </tr>
-            <tr class="table-warning linha">
-                <td>
-                    <input type="checkbox" id="atv1" >
-                    <label for="atv1">Estudar Matematica</label>
-                </td>
-            </tr>
-            <tr class="table-success linha">
-                <td >
-                    <input type="checkbox" id="atv2">
-                    <label for="atv2">Ler capítulo de Historia</label>
-                </td>
-            </tr>
-            <tr class="table-info linha">
-                <td >
-                    <input type="checkbox" id="atv3">
-                    <label for="atv3">Revisar Redação</label>
-                </td>
-            </tr>
+        <button type="button" id="botaoNovaTarefa"
+            class="btn btn-primary mb-3"
+            data-bs-toggle="modal" data-bs-target="#modalTarefa">
+            + Nova Tarefa
+        </button>
 
-        </th>
-
-    </table>
-
-  </div>
+        <table class="table">
+            <tbody id="listaTarefas">
+                <tr>
+                    <td class="text-muted">
+                        Carregando tarefas...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 </div>
 </div>
 </div>
 </div>
+
+
+<div class="modal fade" id="modalTarefa" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalTarefa">
+                    Nova Tarefa
+                </h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formTarefa">
+
+                    <div class="mb-3">
+                        <label for="tituloTarefa" class="form-label">
+                            Título
+                        </label>
+                        <input type="text" class="form-control"
+                            id="tituloTarefa" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descricaoTarefa" class="form-label">
+                            Descrição
+                        </label>
+                        <textarea class="form-control"
+                            id="descricaoTarefa" rows="3"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="disciplinaTarefa" class="form-label">
+                            Matéria
+                        </label>
+                        <select class="form-select"
+                            id="disciplinaTarefa" required>
+                            <option value="">Carregando matérias...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="dataEntregaTarefa" class="form-label">
+                            Data de entrega
+                        </label>
+                        <input type="datetime-local" class="form-control"
+                            id="dataEntregaTarefa">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="statusTarefa" class="form-label">
+                            Status
+                        </label>
+                        <select class="form-select" id="statusTarefa">
+                            <option value="pendente">Pendente</option>
+                            <option value="em andamento">Em andamento</option>
+                            <option value="concluida">Concluída</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="botaoSalvarTarefa">
+                      Salvar tarefa
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

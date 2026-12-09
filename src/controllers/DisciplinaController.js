@@ -21,16 +21,17 @@ class DisciplinaController {
 }
   async listarTodos(req, res) {
     try {
-      const disciplinas = await this.service.listarTodos();
+        const disciplinas = await this.service.listarTodos(
+            req.usuario.id
+        );
 
-      res.status(200).json(disciplinas);
+        res.status(200).json(disciplinas);
     } catch (error) {
-      res.status(500).json({
-        erro: error.message,
-      });
+        res.status(500).json({
+            erro: error.message,
+        });
     }
-  }
-
+}
   async buscarPorId(req, res) {
     try {
       const disciplina = await this.service.buscarPorId(req.params.id);

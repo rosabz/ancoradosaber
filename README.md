@@ -4,57 +4,58 @@ Sistema web desenvolvido para auxiliar estudantes na organização e no planejam
 
 ## Integrantes
 
-* Rosa
-* Raianny
-* Michelly
-* Thamyres
+- Rosa
+- Raianny
+- Michelly
+- Thamyres
 
 ## Tecnologias utilizadas
 
-* HTML
-* JavaScript
-* Node.js
-* Express
-* MySQL
-* Sequelize
-* JWT (JSON Web Token)
-* bcrypt
-* dotenv
-* Jest
-* Supertest
-* Swagger/OpenAPI
-* ESLint
-* Prettier
+- HTML
+- JavaScript
+- Node.js
+- Express
+- MySQL
+- Sequelize
+- JWT (JSON Web Token)
+- bcrypt
+- dotenv
+- Jest
+- Supertest
+- Cucumber
+- Swagger/OpenAPI
+- ESLint
+- Prettier
 
 ## Funcionalidades
 
 O sistema possui funcionalidades para:
 
-* Cadastro e gerenciamento de usuários;
-* Login e autenticação de usuários;
-* Cadastro e gerenciamento de disciplinas;
-* Cadastro e gerenciamento de tarefas;
-* Cadastro e gerenciamento de metas;
-* Cadastro e gerenciamento de lembretes;
-* Registro de horas de estudo;
-* Validação de dados;
-* Controle de acesso às tarefas por usuário;
-* Testes automatizados;
-* Documentação da API com Swagger/OpenAPI.
+- Cadastro e gerenciamento de usuários;
+- Login e autenticação de usuários;
+- Cadastro e gerenciamento de disciplinas;
+- Cadastro e gerenciamento de tarefas;
+- Cadastro e gerenciamento de metas;
+- Cadastro e gerenciamento de lembretes;
+- Registro de horas de estudo;
+- Validação de dados;
+- Controle de acesso às funcionalidades protegidas;
+- Testes automatizados;
+- Documentação da API com Swagger/OpenAPI.
 
 ## Estrutura do projeto
-
 ```text
 ancora-do-saber/
 │
 ├── documents/
-│
 ├── img/
 │
-├── node_modules/
+├── features/
+│   ├── sistema.feature
+│   └── step_definitions/
+│       └── sistema.steps.js
 │
 ├── src/
-│   │
 │   ├── config/
 │   │   └── database.js
 │   │
@@ -112,20 +113,23 @@ ancora-do-saber/
 │   ├── entidades.test.js
 │   └── usuario.test.js
 │
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── .prettierrc
 ├── eslint.config.mjs
+├── disciplina.html
+├── lembretes.html
+├── metas.html
+├── tarefa.html
 ├── index.html
-├── index.js
 ├── login.html
-├── package-lock.json
 ├── package.json
+├── package-lock.json
+├── index.js
 └── README.md
 ```
 
-> A pasta `node_modules` é criada automaticamente pelo npm após a instalação das dependências e não deve ser enviada para o GitHub.
+
 
 ## Arquitetura do sistema
 
@@ -173,22 +177,22 @@ ancora_saber
 
 As principais entidades do sistema são:
 
-* Usuário
-* Disciplina
-* Tarefa
-* Meta
-* Lembrete
-* Registro de Estudo
+- Usuário
+- Disciplina
+- Tarefa
+- Meta
+- Lembrete
+- Registro de Estudo
 
 ### Relacionamentos
 
-* Um usuário pode possuir várias disciplinas;
-* Um usuário pode possuir várias tarefas;
-* Uma disciplina pode possuir várias tarefas;
-* Um usuário pode possuir várias metas;
-* Um usuário pode possuir vários lembretes;
-* Um usuário pode possuir vários registros de estudo;
-* Uma meta pode possuir vários registros de estudo.
+- Um usuário pode possuir várias disciplinas;
+- Um usuário pode possuir várias tarefas;
+- Uma disciplina pode possuir várias tarefas;
+- Um usuário pode possuir várias metas;
+- Um usuário pode possuir vários lembretes;
+- Um usuário pode possuir vários registros de estudo;
+- Uma meta pode possuir vários registros de estudo.
 
 ## Configuração do projeto
 
@@ -224,6 +228,8 @@ JWT_SECRET=chave_secreta_ancora_saber
 ```
 
 O arquivo `.env.example` apresenta um modelo de configuração sem expor informações sensíveis.
+
+O arquivo `.env` não deve ser enviado ao GitHub.
 
 ## Executando o projeto
 
@@ -299,6 +305,8 @@ Um usuário só pode acessar e gerenciar suas próprias tarefas.
 Tarefas concluídas podem ser utilizadas para o controle do progresso dos estudos.
 
 ## Endpoints da API
+
+As rotas protegidas exigem autenticação por JWT.
 
 ### Usuários
 
@@ -381,7 +389,11 @@ As rotas protegidas utilizam autenticação por JWT através da opção **Author
 
 ## Testes automatizados
 
-O projeto utiliza **Jest** e **Supertest** para realizar testes automatizados da API.
+O projeto utiliza **Jest, Supertest e Cucumber** para realizar testes automatizados.
+
+### Jest e Supertest
+
+O Jest é utilizado para executar os testes automatizados, enquanto o Supertest auxilia na realização de requisições HTTP para testar a API.
 
 Para executar os testes:
 
@@ -391,51 +403,89 @@ npm test
 
 Os testes verificam funcionalidades como:
 
-* Autenticação;
-* Acesso às rotas protegidas;
-* Cadastro de usuários;
-* Validação de campos obrigatórios;
-* Cadastro de disciplinas;
-* Impedimento de disciplinas duplicadas;
-* Cadastro de tarefas;
-* Validação do status das tarefas;
-* Controle de acesso às tarefas;
-* Cadastro de metas;
-* Validação do percentual das metas;
-* Cadastro de lembretes;
-* Validação de datas;
-* Cadastro de registros de estudo;
-* Validação das horas estudadas.
+- Autenticação;
+- Acesso às rotas protegidas;
+- Cadastro de usuários;
+- Validação de campos obrigatórios;
+- Cadastro de disciplinas;
+- Impedimento de disciplinas duplicadas;
+- Cadastro de tarefas;
+- Validação do status das tarefas;
+- Controle de acesso às tarefas;
+- Cadastro de metas;
+- Validação do percentual das metas;
+- Cadastro de lembretes;
+- Validação de datas;
+- Cadastro de registros de estudo;
+- Validação das horas estudadas.
+
+### Cucumber
+
+O Cucumber é utilizado para realizar testes de comportamento (BDD), descrevendo cenários em linguagem Gherkin.
+
+Os cenários estão organizados no arquivo:
+
+```text
+features/sistema.feature
+```
+
+As definições dos passos estão em:
+
+```text
+features/step_definitions/sistema.steps.js
+```
+
+Para executar os testes com Cucumber:
+
+```bash
+npm run test:cucumber
+```
+
+Os cenários verificam situações como:
+
+- Login com dados corretos e incorretos;
+- Bloqueio de acesso sem autenticação;
+- Bloqueio de acesso com token inválido;
+- Acesso às rotas com token válido;
+- Cadastro e validação de registros;
+- Listagem de registros;
+- Busca por ID;
+- Atualização e exclusão de registros;
+- Validação de dados obrigatórios;
+- Verificação dos valores das metas.
+
+Os testes com Cucumber também verificam se as operações de atualização e exclusão foram efetivamente realizadas.
 
 ## Segurança
 
 O projeto possui mecanismos de segurança, incluindo:
 
-* Autenticação por JWT;
-* Senhas protegidas com bcrypt;
-* Variáveis sensíveis armazenadas no arquivo `.env`;
-* Arquivo `.env` incluído no `.gitignore`;
-* Controle de acesso às tarefas de acordo com o usuário autenticado;
-* Validação dos dados recebidos pela API;
-* Não exposição das senhas dos usuários nas respostas da API.
+- Autenticação por JWT;
+- Senhas protegidas com bcrypt;
+- Variáveis sensíveis armazenadas no arquivo `.env`;
+- Arquivo `.env` incluído no `.gitignore`;
+- Controle de acesso às funcionalidades protegidas;
+- Validação dos dados recebidos pela API;
+- Não exposição das senhas dos usuários nas respostas da API.
 
 ## Qualidade e padronização
 
 O projeto utiliza ferramentas para auxiliar na qualidade e padronização do código:
 
-* **ESLint** para análise do código;
-* **Prettier** para padronização da formatação;
-* **Jest** para testes automatizados;
-* **Supertest** para testes das requisições HTTP.
+- **ESLint:** análise do código;
+- **Prettier:** padronização da formatação;
+- **Jest:** execução de testes automatizados;
+- **Supertest:** testes das requisições HTTP;
+- **Cucumber:** testes de comportamento utilizando BDD.
 
 ## Front-end
 
-O projeto possui páginas HTML para a interface inicial do sistema:
+O projeto possui páginas HTML para a interface do sistema, incluindo:
 
-* `index.html`
-* `login.html`
+- `index.html`
+- `login.html`
 
-As imagens e recursos visuais utilizados pelo sistema estão organizados na pasta:
+As imagens e os recursos visuais utilizados pelo sistema estão organizados na pasta:
 
 ```text
 img/
@@ -453,3 +503,4 @@ documents/
 
 O **Âncora do Saber** tem como objetivo auxiliar estudantes na organização de sua rotina de estudos, oferecendo recursos para o acompanhamento de tarefas, disciplinas, metas, lembretes e registros de estudo por meio de uma aplicação web integrada a uma API REST e banco de dados MySQL.
 
+:::
